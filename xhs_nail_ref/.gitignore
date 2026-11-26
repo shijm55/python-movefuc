@@ -1,0 +1,5 @@
+data/
+links_done.txt
+.venv/
+__pycache__/
+*.pyc

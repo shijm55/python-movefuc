@@ -1,0 +1,70 @@
+# ============================================================
+#  小红书美甲参考库 —— 配置文件
+#  修改后保存即可，下次运行生效。# 开头的是说明文字。
+# ============================================================
+
+[browser]
+# 使用哪个浏览器：
+#   "msedge" = Windows 自带的 Edge（推荐，不用另外安装）
+#   "chrome" = 电脑上安装的 Google Chrome
+#   ""       = Playwright 自带的 Chromium（需要先运行 playwright install chromium）
+channel = "msedge"
+# true = 不显示浏览器窗口在后台运行。小红书对后台模式更敏感，建议保持 false
+headless = false
+# 浏览器登录状态保存的位置（不要分享这个文件夹）
+profile_dir = "data/browser_profile"
+
+[limits]
+daily_total = 20          # 每天最多新增多少条笔记（A + B 合计，手动链接不计入）
+board_max = 10            # 其中来自收藏专辑（A）的最多条数，剩下的名额给关键词（B）
+max_images_per_note = 9   # 每条笔记最多下载几张图
+skip_video = true         # 跳过视频笔记
+
+[delay]
+# 每次打开页面之间随机等待的秒数（越长越安全）
+min = 4.0
+max = 9.0
+
+# ---------------- 方案 A：收藏专辑 ----------------
+[board]
+enabled = true
+# 小号里专门用来收藏美甲的专辑链接（在电脑浏览器打开专辑后，复制地址栏的链接）
+# 例："https://www.xiaohongshu.com/board/xxxxxxxxxxxxxxxxxxxxxxxx"
+# 也可以填小号主页的「收藏」页链接
+urls = [
+]
+max_scrolls = 5           # 专辑页最多往下滚动几次
+
+# ---------------- 方案 B：关键词搜索 ----------------
+[search]
+enabled = true
+# 每次运行按顺序轮流使用其中 keywords_per_run 个关键词
+keywords = [
+  "美甲 2026",
+  "猫眼美甲",
+  "法式美甲 短甲",
+  "显白美甲",
+  "秋冬美甲",
+  "腮红甲",
+  "简约美甲 通勤",
+  "晕染美甲",
+  "冰透美甲",
+  "新娘美甲",
+]
+keywords_per_run = 2
+min_likes = 500           # 点赞数少于这个的不要
+max_age_days = 30         # 发布超过这么多天的不要
+max_scrolls = 4           # 搜索结果最多往下滚动几次
+# 搜索页「筛选」里要点选的选项（找不到时自动按默认排序）
+filter_labels = ["最多点赞", "一周内"]
+
+# ---------------- 手动链接 ----------------
+[links]
+enabled = true
+# 把小红书分享链接贴进这个文件（一行一条），下次运行时自动下载
+file = "links.txt"
+max_per_run = 50
+
+[download]
+# true = 尝试下载更高清的原图（失败时自动用普通图）
+prefer_original = false
